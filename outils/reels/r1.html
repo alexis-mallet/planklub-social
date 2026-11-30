@@ -1,0 +1,76 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+#chat{left:80px;width:820px;top:540px;height:900px;overflow:hidden;padding:0}
+#chat .hd{display:flex;align-items:center;gap:22px;padding:28px 34px;border-bottom:2px solid #EEE;background:#fff;position:relative;z-index:2}
+#chat .hd .gi{width:78px;height:78px;border-radius:50%;background:#F1F1F3;display:flex;align-items:center;justify-content:center}
+#chat .hd .gi img{width:64px}
+#chat .hd b{font:800 42px B;letter-spacing:-.03em;display:block}
+#chat .hd small{font-size:28px;color:#77777c}
+#badge{margin-left:auto;background:#E2574C;color:#fff;border-radius:999px;font:800 34px B;padding:6px 20px;min-width:70px;text-align:center}
+#msgs{position:absolute;left:0;right:0;top:136px;padding:20px 30px}
+.m{display:flex;gap:16px;align-items:flex-end;margin:0 0 18px;transform-origin:left bottom}
+.m .bu{background:#F1F1F3;border-radius:28px 28px 28px 8px;padding:16px 26px;font-size:42px;line-height:1.2;max-width:560px}
+.m .bu small{display:block;font:800 24px B;margin-bottom:4px}
+#tag{left:90px;top:440px}
+#mid{left:90px;right:90px;top:760px;text-align:center;font:800 120px/.95 B;letter-spacing:-.05em;opacity:0}
+#ev{left:110px;width:740px;top:600px;padding:40px 44px;opacity:0}
+#ev .t{display:flex;align-items:center;gap:24px;margin-bottom:26px}
+#ev .t img{width:130px}
+#ev .t b{font:800 64px/1 B;letter-spacing:-.045em}
+#ev .t small{display:block;font-size:30px;color:#77777c;margin-top:8px}
+.row{display:flex;align-items:center;gap:22px;padding:22px 0;border-top:2px solid #EEE;font-size:38px}
+.row .ck{width:56px;height:56px;border-radius:50%;background:#0B0B0B;color:#fff;display:flex;align-items:center;justify-content:center;font:800 32px B;flex:none}
+.row b{font-family:B;font-weight:800;letter-spacing:-.02em}
+.row span{margin-left:auto;color:#55555a;font-size:32px}
+</style></head><body><div id="bg"></div><div id="grain"></div>
+<div class="abs hook" id="hook">Le groupe <em>du réveillon</em>.</div>
+<div class="abs" id="tag"><span class="pill" id="j">J-31</span></div>
+<div class="abs card" id="chat"><div class="hd"><div class="gi"><img src="../pic/noel.webp"></div><div><b>Réveillon 2026</b><small>14 participants</small></div><div id="badge">0</div></div><div id="msgs"></div></div>
+<div class="abs hook" id="h2" style="opacity:0">Un lien, et <em>tout est réglé</em>.</div>
+<div class="abs" id="mid">Ou alors&nbsp;: <em>un lien</em>.</div>
+<div class="abs card" id="ev"><div class="t"><img src="../pic/noel.webp"><div><b>Réveillon 2026</b><small>14 participants · planklub</small></div></div>
+<div class="row" id="r0"><div class="ck">✓</div><b>Date</b><span>31 déc. · 12 votes</span></div>
+<div class="row" id="r1"><div class="ck">✓</div><b>Acompte du gîte</b><span>11 sur 14 ont payé</span></div>
+<div class="row" id="r2"><div class="ck">✓</div><b>Qui apporte quoi</b><span>14 sur 16</span></div>
+<div class="row" id="r3"><div class="ck">✓</div><b>Chambres</b><span>4 sur 4</span></div>
+<div class="row" id="r4"><div class="ck">✓</div><b>Qui conduit</b><span>3 voitures</span></div>
+</div>
+<script>window.LOGO = `__LOGO__`;</script><script src="base.js"></script>
+<script>
+const M = [['Sam','on fait où cette année ?'],['Léa','chez moi c’est trop petit'],['Hugo','moi le 31 je peux pas en fait'],['Inès','attendez on le fait le 31 ou pas ??'],['Max','qui a avancé l’acompte du gîte ?'],['Julie','moi. 600 €. comme d’hab'],['Nora','je te fais le virement demain'],['Karim','qui ramène la raclette ?'],['Léo','vous avez dit quoi ? 200 messages là'],['Sam','on revote ?'],['Hugo','ah si finalement je peux'],['Léa','c’est quoi le code du portail'],['Nora','je te fais le virement demain'],['Clara','on dort où nous ?'],['Max','quelqu’un a le lien du gîte ?']];
+const box = $('#msgs');
+M.forEach(([n, s], i) => { const d = document.createElement('div'); d.className = 'm'; d.id = 'm' + i; d.innerHTML = `${av(n)}<div class="bu"><small style="color:${AV[n]}">${n}</small>${s}</div>`; box.appendChild(d); });
+// message times: start slow, accelerate
+const T = M.map((_, i) => i < 3 ? -1 : 0.3 + 8.2 * (1 - Math.pow(1 - (i - 3) / (M.length - 4), 1.5)));
+window.CUES = T.filter((t) => t >= 0).map((t) => [t, 'pop']).concat([[3.4,'tick'],[6.4,'tick'],[8.9,'whoosh'],[9.9,'swoosh'],[10.6,'ding'],[11.1,'ding'],[11.6,'ding'],[12.1,'ding'],[12.6,'ding'],[13.4,'end']]);
+endCard();
+window.DUR = 15;
+function render(t) {
+  // messages + scroll
+  let h = 0; const H = [];
+  M.forEach((_, i) => { const el = $('#m' + i); H.push(el.offsetHeight + 18); pop(el, t, T[i], .25, 20); });
+  let shown = T.filter((x) => x <= t).length; let total = 0; for (let i = 0; i < shown; i++) total += H[i];
+  const lastH = shown ? H[shown - 1] * (1 - seg(t, T[shown - 1], T[shown - 1] + .25)) : 0;
+  const view = 740; const off = Math.max(0, total - lastH - view);
+  box.style.transform = `translateY(${-off}px)`;
+  const cnt = Math.round(47 + (312 - 47) * cl(t / 8.5) ** 1.4);
+  $('#badge').textContent = Math.min(312, cnt);
+  $('#j').textContent = t < 3.4 ? 'J-31' : t < 6.4 ? 'J-12' : 'J-2';
+  const sh = (a) => { const p = seg(t, a, a + .25); return `scale(${1 + .15 * Math.sin(p * Math.PI)})`; };
+  $('#j').style.transform = t > 6.4 ? sh(6.4) : sh(3.4);
+  if (t > 6.4) css($('#j'), { background: '#E2574C' });
+  // shake at the end of chaos
+  const sk = t > 7.4 && t < 8.9 ? Math.sin(t * 60) * 6 * seg(t, 7.4, 8.6) : 0;
+  // out
+  const o = seg(t, 8.9, 9.4);
+  css($('#chat'), { opacity: 1 - o, transform: `translateX(${sk}px) scale(${1 - .15 * o})`, filter: `blur(${o * 10}px)` });
+  css($('#hook'), { opacity: 1 - o }); css($('#tag'), { opacity: 1 - o });
+  const mi = seg(t, 9.2, 9.6, eb), mo = seg(t, 10.0, 10.3);
+  css($('#mid'), { opacity: mi * (1 - mo), transform: `scale(${.8 + .2 * mi}) translateY(${-mo * 200}px)` });
+  const e = seg(t, 10.1, 10.6, eb);
+  css($('#ev'), { opacity: cl((t - 10.1) / .2), transform: `translateY(${(1 - e) * 300}px)` });
+  for (let i = 0; i < 5; i++) { const r = $('#r' + i); const p = seg(t, 10.6 + i * .5, 10.9 + i * .5, eb); r.querySelector('.ck').style.transform = `scale(${p})`; r.style.opacity = .25 + .75 * cl((t - 10.6 - i * .5) / .2); }
+  css($('#h2'), { opacity: seg(t, 10.2, 10.6) });
+  endAt(t, 13.4);
+}
+</script></body></html>

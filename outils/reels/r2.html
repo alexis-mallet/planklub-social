@@ -1,0 +1,74 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+#cnt{left:90px;top:470px;font:800 64px B;letter-spacing:-.03em}
+#cnt b{font-size:130px;letter-spacing:-.05em;display:inline-block;}
+#stage{left:0;top:640px;width:1080px;height:760px}
+#ring .p{position:absolute;width:120px;text-align:center;font:800 26px B;transform:translate(-50%,-50%)}
+#ring .p .av{width:96px;height:96px;font-size:44px;margin:0 auto 6px}
+svg#lines{position:absolute;inset:0}
+#exp{left:80px;right:80px;top:600px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ex{display:flex;align-items:center;gap:16px;padding:20px 24px}
+.ex img{width:130px}
+.ex b{font:800 58px B;letter-spacing:-.03em;display:block}
+.ex small{font-size:34px;color:#66666b}
+#mid{left:90px;right:90px;top:700px;text-align:center;font:800 104px/.98 B;letter-spacing:-.05em;opacity:0}
+#list{left:110px;width:760px;top:690px;padding:20px 40px;opacity:0}
+.tr{display:flex;align-items:center;gap:18px;padding:18px 0;border-top:2px solid #EEE;font-size:40px}
+.tr:first-child{border-top:0}
+.tr .ar{font:800 40px B;color:#999}
+.tr .am{margin-left:auto;font:800 44px B;letter-spacing:-.03em}
+.tr .av{width:58px;height:58px;font-size:28px}
+</style></head><body><div id="bg"></div><div id="grain"></div>
+<div class="abs hook" id="hook">8 personnes. 1 chalet.<br>4 dépenses.</div>
+<div class="abs" id="cnt"><b id="n">0</b> virements</div>
+<div class="abs" id="exp">
+ <div class="card ex" id="e0"><img src="../pic/weekend.webp"><div><b>1 840 €</b><small>Chalet · Julie</small></div></div>
+ <div class="card ex" id="e1"><img src="../pic/apporter.webp"><div><b>320 €</b><small>Courses · Sam</small></div></div>
+ <div class="card ex" id="e2"><img src="../pic/transports.webp"><div><b>240 €</b><small>Essence · Léo</small></div></div>
+ <div class="card ex" id="e3"><img src="../pic/chef.webp"><div><b>96 €</b><small>Raclette · Inès</small></div></div>
+</div>
+<div class="abs" id="stage"><svg id="lines" viewBox="0 0 1080 760"></svg><div id="ring"></div></div>
+<div class="abs" id="q" style="left:90px;right:90px;top:1060px;font:800 76px/1 B;letter-spacing:-.04em">Combien de <em>virements</em> pour être quittes&nbsp;?</div>
+<div class="abs" id="mid">Ou alors, <em>Planklub</em> fait les comptes.</div>
+<div class="abs card" id="list"></div>
+<script>window.LOGO = `__LOGO__`;</script><script src="base.js"></script>
+<script>
+const P = ['Julie','Sam','Léo','Inès','Hugo','Clara','Max','Nora'];
+const cx = 480, cy = 380, R = 300; const pos = {};
+P.forEach((n, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 8; pos[n] = [cx + R * Math.cos(a), cy + R * .95 * Math.sin(a)];
+  const d = document.createElement('div'); d.className = 'p'; d.id = 'p' + i; d.style.left = pos[n][0] + 'px'; d.style.top = pos[n][1] + 'px'; d.innerHTML = av(n) + n; $('#ring').appendChild(d); });
+// naive: for each expense, the 7 others pay the payer
+const payers = ['Julie','Sam','Léo','Inès']; const L = [];
+payers.forEach((py) => P.forEach((n) => { if (n !== py) L.push([n, py]); }));
+const svg = $('#lines'); const ns = 'http://www.w3.org/2000/svg';
+const cols = { Julie:'#F2A500', Sam:'#FF8A5B', Léo:'#18A0A0', Inès:'#3FB98F' };
+L.forEach(([a, b], i) => { const [x1, y1] = pos[a], [x2, y2] = pos[b]; const mx = (x1 + x2) / 2 + (y2 - y1) * .18, my = (y1 + y2) / 2 - (x2 - x1) * .18;
+  const p = document.createElementNS(ns, 'path'); p.setAttribute('d', `M${x1},${y1} Q${mx},${my} ${x2},${y2}`); p.setAttribute('fill', 'none'); p.setAttribute('stroke', cols[b]); p.setAttribute('stroke-width', '5'); p.setAttribute('stroke-linecap', 'round'); p.id = 'l' + i; svg.appendChild(p); });
+const TR = [['Hugo','Julie','312 €'],['Clara','Julie','312 €'],['Max','Julie','312 €'],['Nora','Julie','312 €'],['Inès','Julie','216 €'],['Léo','Julie','64 €'],['Léo','Sam','8 €']];
+$('#list').innerHTML = TR.map(([a, b, m], i) => `<div class="tr" id="t${i}">${av(a)}<span class="ar">→</span>${av(b)}<span style="font-size:34px;color:#66666b">${a} → ${b}</span><span class="am">${m}</span></div>`).join('');
+const LT = L.map((_, i) => 4.6 + i * 0.13); // 28 lines from 4.6 to ~8.2
+window.CUES = [[1.0,'pop'],[1.5,'pop'],[2.0,'pop'],[3.9,'swoosh']].concat(LT.map((t) => [t, 'line'])).concat([[8.6,'thud'],[9.0,'whoosh']]).concat(TR.map((_, i) => [10.3 + i * .32, 'ding'])).concat([[13.4,'end']]);
+endCard(); window.DUR = 15;
+function render(t) {
+  for (let i = 0; i < 4; i++) pop($('#e' + i), t, i ? .5 + i * .5 : -1, .3);
+  const eo_ = seg(t, 3.9, 4.3); css($('#exp'), { opacity: 1 - eo_, transform: `translateY(${-eo_ * 80}px)` });
+  for (let i = 0; i < 8; i++) pop($('#p' + i), t, 3.9 + i * .06, .3);
+  let n = 0; L.forEach((_, i) => { const el = $('#l' + i); const len = el.getTotalLength(); const p = seg(t, LT[i], LT[i] + .35); el.style.strokeDasharray = len; el.style.strokeDashoffset = len * (1 - p); el.style.opacity = p > 0 ? .85 : 0; if (t >= LT[i] + .1) n++; });
+  // counter: 28 during chaos, then counts down to 7
+  const down = seg(t, 9.8, 11.2, (x) => x);
+  const val = t < 9.8 ? n : Math.round(28 - 21 * down);
+  $('#n').textContent = val; css($('#cnt'), { opacity: seg(t, 4.4, 4.7) });
+  $('#n').style.color = t > 9.8 ? '#0B0B0B' : (n >= 20 ? '#E2574C' : '#0B0B0B');
+  const sk = t > 7.4 && t < 8.6 ? Math.sin(t * 70) * 7 * seg(t, 7.4, 8.4) : 0;
+  const so = seg(t, 8.6, 9.1);
+  css($('#stage'), { opacity: t < 3.9 ? 0 : 1 - so, transform: `translateX(${sk}px) scale(${1 - .2 * so})`, filter: `blur(${so * 8}px)` });
+  const mi = seg(t, 9.0, 9.4, eb), mo = seg(t, 9.9, 10.2);
+  css($('#mid'), { opacity: mi * (1 - mo), transform: `scale(${.8 + .2 * mi})` });
+  css($('#hook'), { opacity: 1 });
+  $('#hook').innerHTML = t < 9.9 ? '8 personnes. 1 chalet.<br>4 dépenses.' : 'Avec <em>Planklub</em>, les mêmes comptes :';
+  css($('#list'), { opacity: seg(t, 10.0, 10.3), transform: `translateY(${(1 - seg(t, 10.0, 10.5, eb)) * 200}px)` });
+  TR.forEach((_, i) => { const r = $('#t' + i); const p = cl((t - 10.3 - i * .32) / .2); r.style.opacity = .15 + .85 * p; });
+  css($('#q'), { opacity: 1 - seg(t, 3.7, 4.0) });
+  endAt(t, 13.4);
+}
+</script></body></html>

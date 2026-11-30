@@ -1,0 +1,50 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.ph{top:560px;width:450px;height:860px;padding:26px 24px;overflow:hidden}
+#A{left:60px}#B{left:570px}
+.lab{font:800 30px B;letter-spacing:-.01em;margin:0 0 6px;color:#66666b}
+.ph h3{font:800 42px/1 B;letter-spacing:-.04em;margin:0 0 18px}
+.it{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:2px solid #EEE;font-size:32px;line-height:1.18}
+.it img{width:72px;flex:none}
+.it b{font-family:B;font-weight:800;display:block;font-size:34px;letter-spacing:-.02em}
+.hid{display:inline-block;margin-top:4px;font:800 20px B;background:#0B0B0B;color:#fff;border-radius:999px;padding:3px 12px}
+#ttA,#ttB{position:absolute;top:500px;font:800 34px B;letter-spacing:-.02em}
+#ttA{left:80px}#ttB{left:570px}
+#mid{left:90px;right:90px;top:640px;text-align:center;opacity:0}
+#mid img{width:440px}
+#mid div{font:800 120px/.95 B;letter-spacing:-.05em;margin-top:20px}
+#mid p{font-size:46px;margin:30px 0 0}
+</style></head><body><div id="bg"></div><div id="grain"></div>
+<div class="abs hook" id="hook">Léa est dans le groupe.<br><em>Elle ne voit rien.</em></div>
+<div id="ttA">Ce que voit le groupe</div><div id="ttB">Ce que voit Léa</div>
+<div class="abs card ph" id="A"><div class="lab">Anniversaire</div><h3>Les 30 ans de Léa</h3>
+ <div class="it" id="a0"><img src="../pic/cagnotte.webp"><div><b>Cagnotte cadeau</b>340 € · 12 sur 15<br><span class="hid">caché à Léa</span></div></div>
+ <div class="it" id="a1"><img src="../pic/cadeau.webp"><div><b>Vote : le cadeau</b>Week-end spa en tête<br><span class="hid">caché à Léa</span></div></div>
+ <div class="it" id="a2"><img src="../pic/anniversaire.webp"><div><b>Le gâteau</b>Sam s’en occupe<br><span class="hid">caché à Léa</span></div></div>
+ <div class="it" id="a3"><img src="../pic/surprise.webp"><div><b>La faire venir sans qu’elle se doute</b>Hugo<br><span class="hid">caché à Léa</span></div></div>
+</div>
+<div class="abs card ph" id="B"><div class="lab">Invitation</div><h3>Dîner samedi</h3>
+ <div class="it" id="b0"><img src="../pic/lieu.webp"><div><b>Chez Sam</b>20 h</div></div>
+ <div class="it" id="b1"><img src="../pic/soiree.webp"><div><b>Qui vient</b>15 personnes</div></div>
+ <div class="it" id="b2"><img src="../pic/sieste.webp"><div><b>À apporter</b>Rien. Viens comme tu es.</div></div>
+</div>
+<div class="abs" id="mid"><img src="../pic/surprise.webp"><div>Le mode <em>surprise</em>.</div><p>Elle est dans l’événement, mais ne voit que ce qu’on veut bien lui montrer.</p></div>
+<script>window.LOGO = `__LOGO__`;</script><script src="base.js"></script>
+<script>
+const AT = [-1, 1.6, 3.0, 4.4], BT = [-1, 2.3, 3.7];
+window.CUES = AT.filter(t=>t>0).map((t) => [t, 'pop']).concat(BT.filter(t=>t>0).map((t) => [t, 'ding'])).concat([[7.2,'tick'],[8.6,'whoosh'],[9.0,'swoosh'],[13.4,'end']]);
+endCard(); window.DUR = 15;
+function render(t) {
+  AT.forEach((a, i) => pop($('#a' + i), t, a, .3, 20));
+  BT.forEach((a, i) => pop($('#b' + i), t, a, .3, 20));
+  // nudge: at 7.2 the right phone "winks": zoom
+  const z = seg(t, 7.2, 7.6, eb) * (1 - seg(t, 8.2, 8.5));
+  css($('#B'), { transform: `scale(${1 + .06 * z})` });
+  const o = seg(t, 8.6, 9.1);
+  ['#A', '#B', '#ttA', '#ttB', '#hook'].forEach((s) => css($(s), { opacity: 1 - o, filter: `blur(${o * 8}px)` }));
+  css($('#A'), { transform: `translateX(${-o * 200}px)` });
+  const m = seg(t, 9.0, 9.5, eb);
+  css($('#mid'), { opacity: cl((t - 9.0) / .2), transform: `scale(${.8 + .2 * m})` });
+  endAt(t, 13.4);
+}
+</script></body></html>

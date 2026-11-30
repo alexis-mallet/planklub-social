@@ -1,0 +1,7 @@
+outils/out/
+outils/reels/prev_*
+outils/reels/_*.html
+outils/reels/*.wav
+outils/reels/*.part.mp4
+outils/_tmp.html
+__pycache__/

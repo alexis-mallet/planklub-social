@@ -1,0 +1,19 @@
+<!-- Logo Planklub « la bille en orbite » (20 nov. 2026), fond transparent : une bille aux couleurs Aurore avec du grain, et trois planètes de tailles différentes sur une orbite penchée ; la grosse passe un peu devant. Version animée : icon-anime.svg. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><title>Planklub</title>
+<defs>
+<radialGradient id="g" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#FFE15A"/><stop offset=".45" stop-color="#FF8A5B"/><stop offset=".8" stop-color="#FF4FA3"/><stop offset="1" stop-color="#B04BFF"/></radialGradient>
+<radialGradient id="h" cx=".35" cy=".25" r=".35"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="p" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="n" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .95"/></feComponentTransfer><feBlend in2="SourceGraphic" mode="overlay"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+</defs>
+<g filter="url(#n)">
+<g transform="rotate(-22 50 50)">
+<circle cx="8.6" cy="43.1" r="4.4" fill="#FFE15A"/><circle cx="8.6" cy="43.1" r="4.4" fill="url(#p)"/>
+<circle cx="90.8" cy="42.8" r="3" fill="#FF4FA3"/><circle cx="90.8" cy="42.8" r="3" fill="url(#p)"/>
+</g>
+<circle cx="50" cy="50" r="31" fill="url(#g)"/><circle cx="50" cy="50" r="31" fill="url(#h)"/>
+<g transform="rotate(-22 50 50)">
+<circle cx="78.6" cy="62.3" r="9.1" fill="#B04BFF"/><circle cx="78.6" cy="62.3" r="9.1" fill="url(#p)"/>
+</g>
+</g>
+</svg>
