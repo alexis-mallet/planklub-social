@@ -35,12 +35,13 @@ Code de l'app : `~/Apps/Event app/` sur le Mac d'Alexis (`CLAUDE.md` et `SPEC.md
 | sam. 5 déc. | 12:30 | Vidéo « Les 6 personnes à chaque repas de Noël » | `videos/v4-repas-de-noel-6-personnes.mp4` |
 | dim. 6 déc. | 12:30 | Vidéo « 28 virements… ou 7 » | `videos/r2-28-virements-ou-7.mp4` |
 | lun. 7 déc. | 12:30 | Vidéo « Léa ne voit rien » (mode surprise) | `videos/r3-anniversaire-surprise.mp4` |
-| 2 → 15 déc. | 19:00 | **Programmé en automatique** (accord d'Alexis du 1er déc.) : 14 scènes « hook → build-up → l'app résout », une par jour (`s01`…`s14`, voir `outils/legendes/scenes.md`) | `videos/s*.mp4` |
+| 2 → 15 déc. | — | **TOUT EN PAUSE (brouillons) depuis le 1er déc.** : Alexis a jugé le contenu « catastrophique » (pas de rythme, pas d'animation, pas de hook). V3, C3, R1, C1, V2, V4, R2, R3 et les scènes s01…s14 sont repassés en `draft`. Nouvelle stratégie à valider : doc « Planklub : nouvelle stratégie vidéo et scénarios » (https://claude.ai/artifact/8CdjnU45g8ZQgVHBRJF7jX). | — |
 | 11 → 15 janv. 2027 | 12:30 | **Brouillons** (à valider) : 5 démos filmées dans l'app, sur l'exemple « EVG de Thomas » (`a1`…`a5`) | `videos/a*.mp4` |
 
 **À faire ensuite** : mesurer les vues des scènes à 48 h (première le 4 déc. au soir) et produire la vague suivante selon ce qui marche ; le créneau de 12 h 30 est libre du 8 déc. au 10 janv. Prochaine vague : sujets de saison (réveillon fin déc., ski et week-ends en janv.–fév., EVG/EVJF et vacances d'été qu'on organise janv.–mars).
 
 ## Ce qu'Alexis a demandé (à respecter)
+- **1er déc. (soir) : rejet** des vidéos « diaporama de texte » (scènes s01…s14 comprises) : « pas de rythme, pas d'animation qui accroche, pas de hook forts ». Ne plus produire dans ce style. Nouvelles règles et 3 formats (A histoires de messages animées, B sketchs POV filmés par Alexis, C écran de l'app satisfaisant) dans le doc de stratégie ; rien produit ni publié avant sa validation, pilote d'abord.
 - **1er déc. : format « scènes »** : un gros hook où les gens ont un gros souci, un build-up, et l'app résout le problème à la fin (remplace « pas de vente » pour les vidéos). Générateur : `outils/reels/mkscenes.py`, posts : `outils/metricool_scenes.py`.
 - **1er déc. : tester les formats en Reels d'essai Instagram** (TRIAL_REEL) jusqu'à trouver la formule. **Refusé sur Planklub le 1er déc.** (« Trial Reel Not Enough Followers ») : ne plus en programmer. Plan B choisi par Alexis : Reels classiques sur les 4 réseaux, à 19 h, publiés en automatique pour cette série de tests ; vues mesurées à 48 h.
 - **Viral avant tout, pas de vente produit** (27 nov.) : des situations que tout le monde a vécues, de l'humour, des formats qui font commenter ou taguer. Planklub n'apparaît qu'en filigrane (logo en haut) et sur une carte de fin d'une seconde. Les vidéos « démo produit » sont gardées pour plus tard.
