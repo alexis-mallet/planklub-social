@@ -35,11 +35,14 @@ Code de l'app : `~/Apps/Event app/` sur le Mac d'Alexis (`CLAUDE.md` et `SPEC.md
 | sam. 5 déc. | 12:30 | Vidéo « Les 6 personnes à chaque repas de Noël » | `videos/v4-repas-de-noel-6-personnes.mp4` |
 | dim. 6 déc. | 12:30 | Vidéo « 28 virements… ou 7 » | `videos/r2-28-virements-ou-7.mp4` |
 | lun. 7 déc. | 12:30 | Vidéo « Léa ne voit rien » (mode surprise) | `videos/r3-anniversaire-surprise.mp4` |
+| 8 → 21 déc. | 12:30 | **Brouillons** (à valider) : 14 scènes « hook → build-up → l'app résout » (`s01`…`s14`, voir `outils/legendes/scenes.md`) | `videos/s*.mp4` |
 | 11 → 15 janv. 2027 | 12:30 | **Brouillons** (à valider) : 5 démos filmées dans l'app, sur l'exemple « EVG de Thomas » (`a1`…`a5`) | `videos/a*.mp4` |
 
-**À faire ensuite** : rien n'est prévu après le 7 décembre. Prochaine vague : sujets de saison (réveillon fin déc., ski et week-ends en janv.–fév., EVG/EVJF et vacances d'été qu'on organise janv.–mars).
+**À faire ensuite** : après le 21 décembre, rien n'est prévu jusqu'au 11 janvier. Prochaine vague : sujets de saison (réveillon fin déc., ski et week-ends en janv.–fév., EVG/EVJF et vacances d'été qu'on organise janv.–mars).
 
 ## Ce qu'Alexis a demandé (à respecter)
+- **1er déc. : format « scènes »** : un gros hook où les gens ont un gros souci, un build-up, et l'app résout le problème à la fin (remplace « pas de vente » pour les vidéos). Générateur : `outils/reels/mkscenes.py`, posts : `outils/metricool_scenes.py`.
+- **1er déc. : tester les formats en Reels d'essai Instagram** (TRIAL_REEL) jusqu'à trouver la formule. Attention : Instagram les refuse aux petits comptes (« Not Enough Followers », vu sur Discowalk et Desktop 2000).
 - **Viral avant tout, pas de vente produit** (27 nov.) : des situations que tout le monde a vécues, de l'humour, des formats qui font commenter ou taguer. Planklub n'apparaît qu'en filigrane (logo en haut) et sur une carte de fin d'une seconde. Les vidéos « démo produit » sont gardées pour plus tard.
 - **De saison** : « l'EVG, c'est pas trop la saison » en décembre. Coller au calendrier (réveillon, Noël en famille, cadeau commun, ski…).
 - Accroche du site : **« On se voit bientôt ? »** (pas « Un lien. Tout le monde suit. »).
