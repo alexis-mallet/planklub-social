@@ -42,7 +42,7 @@ Code de l'app : `~/Apps/Event app/` sur le Mac d'Alexis (`CLAUDE.md` et `SPEC.md
 
 ## Ce qu'Alexis a demandé (à respecter)
 - **1er déc. : format « scènes »** : un gros hook où les gens ont un gros souci, un build-up, et l'app résout le problème à la fin (remplace « pas de vente » pour les vidéos). Générateur : `outils/reels/mkscenes.py`, posts : `outils/metricool_scenes.py`.
-- **1er déc. : tester les formats en Reels d'essai Instagram** (TRIAL_REEL) jusqu'à trouver la formule. Attention : Instagram les refuse aux petits comptes (« Not Enough Followers », vu sur Discowalk et Desktop 2000).
+- **1er déc. : tester les formats en Reels d'essai Instagram** (TRIAL_REEL) jusqu'à trouver la formule. **Refusé sur Planklub le 1er déc.** (« Trial Reel Not Enough Followers ») : ne plus en programmer. Plan B : Reels classiques sur les 4 réseaux, **en brouillons** pour validation, vues mesurées à 48 h.
 - **Viral avant tout, pas de vente produit** (27 nov.) : des situations que tout le monde a vécues, de l'humour, des formats qui font commenter ou taguer. Planklub n'apparaît qu'en filigrane (logo en haut) et sur une carte de fin d'une seconde. Les vidéos « démo produit » sont gardées pour plus tard.
 - **De saison** : « l'EVG, c'est pas trop la saison » en décembre. Coller au calendrier (réveillon, Noël en famille, cadeau commun, ski…).
 - Accroche du site : **« On se voit bientôt ? »** (pas « Un lien. Tout le monde suit. »).
