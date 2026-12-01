@@ -1,0 +1,20 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="viral.css"><style>
+.sl.app{top:190px;bottom:70px;justify-content:flex-start}
+.app .tag{align-self:flex-start;background:#FFC2A6;border-radius:999px;padding:10px 28px;font:800 40px B;letter-spacing:-.02em;margin-bottom:22px}
+.app .cap{font:800 74px/1 B;letter-spacing:-.045em}
+.app .cs{font:500 42px/1.2 I;margin-top:12px;color:#2a2a2e}
+.app .ph{margin:40px auto 0;width:880px;height:1140px;border-radius:64px;overflow:hidden;position:relative;background:#fff;box-shadow:0 0 0 12px #0B0B0B,0 50px 90px -30px rgba(0,0,0,.45);flex:none}
+.app .ph img{position:absolute}
+.hk{font:800 112px/.94 B;letter-spacing:-.05em}
+.hs{font:500 50px/1.22 I;margin-top:30px;color:#2a2a2e}
+</style></head><body><div id="bg"></div><div id="grain"></div>
+<script>window.LOGO = `__LOGO__`;</script><script src="base.js"></script><script src="viral.js"></script>
+<script>
+const SL = [{"pic": "chambres", "pd": 0.2, "html": "<div class=\"hk\">31 décembre, 3 h.<br>11 personnes.<br><em>4 lits.</em></div><div class=\"hs\">Personne n’en avait parlé.</div>", "at": 0}, {"html": "<div class=\"dpill\">3 h 05</div><div class=\"mid\">Le canapé est pris.</div><div class=\"sm\" data-d=\".6\">Depuis 22 h.</div>", "d": [0.6], "pic": "sieste", "pd": 0.3, "at": 2.6}, {"html": "<div class=\"dpill\">3 h 20</div><div class=\"mid\">Le matelas gonflable.</div><div class=\"sm\" data-d=\".6\">Il a un trou.</div>", "d": [0.6], "pic": "drole", "pd": 0.3, "at": 4.6}, {"html": "<div class=\"dpill\">4 h</div><div class=\"mid\">Deux dans la baignoire.</div><div class=\"sm\" data-d=\".6\">Avec une couette.</div>", "d": [0.6], "pic": "retard", "pd": 0.3, "at": 6.6}, {"pic": "chambres", "pd": 0.5, "d": [0.5], "html": "<div class=\"tag\" style=\"align-self:flex-start;background:#FFC2A6;border-radius:999px;padding:10px 28px;font:800 40px B;margin-bottom:26px\">Avec planklub</div><div class=\"mid\">Les chambres<br><em>réparties avant</em>.</div><div class=\"sm\" data-d=\".5\">Chacun sait où il dort avant de partir.</div>", "at": 8.6}]; const END = 11.6; window.DUR = END + 1.4; window.MUSIC = 'up';
+buildViral(SL); endCard();
+window.CUES = SL.slice(1).map(s => [s.at, s.cls === 'app' ? 'ding' : 'pop']).concat(SL.flatMap(s => (s.d || []).map(d => [s.at + d, s.snd || 'tick']))).concat([[END - .25, 'whoosh'], [END, 'end']]);
+function render(t) { renderViral(SL, Math.min(t, END + .2));
+  SL.forEach((s, i) => { if (s.cls !== 'app') return; const im = document.querySelector('#s' + i + ' .ph img'); const k = Math.max(0, Math.min(1, (t - s.at) / 3));
+    im.style.transform = `scale(${1 + .06 * k})`; im.style.transformOrigin = '50% 50%'; });
+  endAt(t, END); }
+</script></body></html>

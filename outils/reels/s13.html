@@ -1,0 +1,20 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="viral.css"><style>
+.sl.app{top:190px;bottom:70px;justify-content:flex-start}
+.app .tag{align-self:flex-start;background:#FFC2A6;border-radius:999px;padding:10px 28px;font:800 40px B;letter-spacing:-.02em;margin-bottom:22px}
+.app .cap{font:800 74px/1 B;letter-spacing:-.045em}
+.app .cs{font:500 42px/1.2 I;margin-top:12px;color:#2a2a2e}
+.app .ph{margin:40px auto 0;width:880px;height:1140px;border-radius:64px;overflow:hidden;position:relative;background:#fff;box-shadow:0 0 0 12px #0B0B0B,0 50px 90px -30px rgba(0,0,0,.45);flex:none}
+.app .ph img{position:absolute}
+.hk{font:800 112px/.94 B;letter-spacing:-.05em}
+.hs{font:500 50px/1.22 I;margin-top:30px;color:#2a2a2e}
+</style></head><body><div id="bg"></div><div id="grain"></div>
+<script>window.LOGO = `__LOGO__`;</script><script src="base.js"></script><script src="viral.js"></script>
+<script>
+const SL = [{"pic": "cagnotte", "pd": 0.2, "html": "<div class=\"hk\">2 janvier.<br>Les comptes<br>du <em>réveillon</em>.</div><div class=\"hs\">6 personnes ont payé un truc.</div>", "at": 0}, {"html": "<div class=\"dpill\">10 h</div><div class=\"mid\">Sarah&nbsp;: le gîte.</div><div class=\"sm\" data-d=\".6\">Julien&nbsp;: les courses. Inès&nbsp;: le champagne.</div>", "d": [0.6], "pic": "chef", "pd": 0.3, "at": 2.6}, {"html": "<div class=\"dpill\">11 h</div><div class=\"mid\">«&nbsp;Je t’ai déjà remboursé, non&nbsp;?&nbsp;»</div><div class=\"sm\" data-d=\".6\">Non.</div>", "d": [0.6], "pic": "drole", "pd": 0.3, "at": 4.6}, {"html": "<div class=\"dpill\">14 h</div><div class=\"mid\">31 virements à faire.</div><div class=\"sm\" data-d=\".6\">Une calculette. Un mal de crâne.</div>", "d": [0.6], "pic": "retard", "pd": 0.3, "at": 6.6}, {"cls": "app", "d": [0.5], "html": "<div class=\"tag\">Avec planklub</div><div class=\"cap\">Qui doit combien <em>à qui</em>.</div><div class=\"cs\" data-d=\".5\">Avec le moins de virements possible. Remboursé&nbsp;? Un tap.</div><div class=\"ph\"><img src=\"st/v4_sous1.jpg\" style=\"width:880px;height:1904px;left:0px;top:-333px\"></div>", "at": 8.6}]; const END = 12.0; window.DUR = END + 1.4; window.MUSIC = 'up';
+buildViral(SL); endCard();
+window.CUES = SL.slice(1).map(s => [s.at, s.cls === 'app' ? 'ding' : 'pop']).concat(SL.flatMap(s => (s.d || []).map(d => [s.at + d, s.snd || 'tick']))).concat([[END - .25, 'whoosh'], [END, 'end']]);
+function render(t) { renderViral(SL, Math.min(t, END + .2));
+  SL.forEach((s, i) => { if (s.cls !== 'app') return; const im = document.querySelector('#s' + i + ' .ph img'); const k = Math.max(0, Math.min(1, (t - s.at) / 3));
+    im.style.transform = `scale(${1 + .06 * k})`; im.style.transformOrigin = '50% 50%'; });
+  endAt(t, END); }
+</script></body></html>
