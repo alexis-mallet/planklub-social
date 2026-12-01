@@ -1,0 +1,259 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{background:#0B0B0E}
+#cam{position:absolute;inset:0;transform-origin:50% 50%}
+.scr{position:absolute;inset:0;overflow:hidden}
+/* ---------- écran verrouillé ---------- */
+.lock{background:#0E0E13}
+.lock .wall{position:absolute;inset:-40px;background:
+ radial-gradient(60% 35% at 10% 10%, rgba(255,138,91,.55), transparent 70%),
+ radial-gradient(55% 30% at 95% 25%, rgba(255,79,163,.45), transparent 70%),
+ radial-gradient(70% 35% at 80% 95%, rgba(69,165,255,.45), transparent 70%),
+ radial-gradient(60% 30% at 0% 80%, rgba(63,185,143,.35), transparent 70%);filter:saturate(1.1)}
+.lock .date{position:absolute;top:130px;width:100%;text-align:center;color:#fff;font:500 46px I;opacity:.9}
+.lock .clock{position:absolute;top:182px;width:100%;text-align:center;color:#fff;font:800 250px/1 B;letter-spacing:-.04em}
+.lock .stack{position:absolute;left:50px;right:50px;top:800px}
+.nt{background:rgba(30,30,38,.72);border-radius:38px;padding:26px 30px;display:flex;gap:24px;align-items:center;color:#fff;margin-bottom:16px;box-shadow:0 10px 40px -10px rgba(0,0,0,.5)}
+.nt .ic{width:86px;height:86px;border-radius:22px;background:#fff;flex:none;display:flex;align-items:center;justify-content:center}
+.nt .ic img{width:70px}
+.nt b{font:800 36px B;letter-spacing:-.02em}
+.nt .tx{font:400 36px/1.25 I;opacity:.92}
+.nt .tm{margin-left:auto;font:400 28px I;opacity:.6;align-self:flex-start}
+.nt .w{flex:1;min-width:0}
+#cnt{position:absolute;left:0;right:0;top:640px;text-align:center}
+#cnt span{display:inline-block;background:#E2574C;color:#fff;border-radius:999px;font:800 64px B;padding:14px 46px;letter-spacing:-.02em}
+/* ---------- discussion ---------- */
+.chat{background:#121216}
+.chat .hd{position:absolute;left:0;right:0;top:0;height:250px;background:#1B1B21;z-index:3;border-bottom:2px solid #2A2A31}
+.chat .sb{position:absolute;top:30px;left:70px;right:70px;display:flex;justify-content:space-between;color:#fff;font:800 34px B}
+.chat .gr{position:absolute;top:110px;left:50px;right:50px;display:flex;align-items:center;gap:26px;color:#fff}
+.chat .gr .bk{font:800 60px B;opacity:.8}
+.chat .gr .gi{width:104px;height:104px;border-radius:50%;background:#2B2B33;display:flex;align-items:center;justify-content:center}
+.chat .gr .gi img{width:84px}
+.chat .gr b{font:800 50px B;letter-spacing:-.03em;display:block}
+.chat .gr small{font:400 32px I;opacity:.6}
+#unr{margin-left:auto;background:#E2574C;color:#fff;border-radius:999px;font:800 38px B;padding:6px 24px}
+#msgs{position:absolute;left:0;right:0;top:250px;padding:0 40px}
+.m{display:flex;gap:18px;align-items:flex-end;margin:0 0 20px;transform-origin:left bottom}
+.m .bu{background:#2A2A31;color:#fff;border-radius:34px 34px 34px 10px;padding:18px 30px;font:400 46px/1.22 I;max-width:720px}
+.m .bu small{display:block;font:800 28px B;margin-bottom:4px}
+.m.me{justify-content:flex-end;transform-origin:right bottom}
+.m.me .bu{background:#FFC2A6;color:#0B0B0B;border-radius:34px 34px 10px 34px}
+.av{width:72px;height:72px;font-size:34px}
+.poll{width:640px}
+.poll .q{font:800 44px B;letter-spacing:-.02em;margin:4px 0 14px}
+.poll .o{position:relative;background:#3A3A43;border-radius:18px;padding:14px 22px;margin-bottom:10px;font-size:38px;overflow:hidden}
+.poll .o i{position:absolute;left:0;top:0;bottom:0;background:#5B5B68;z-index:0}
+.poll .o span{position:relative}
+.poll .o em2{position:relative;float:right;font:800 38px B}
+.poll .f{font:800 34px B;color:#FF8A5B;margin-top:6px}
+#seen{color:#9A9AA5;font:400 32px I;text-align:right;margin:-8px 0 12px}
+#typ{display:flex;gap:18px;align-items:center;margin:0 0 20px}
+#typ .bu{background:#2A2A31;border-radius:34px;padding:26px 30px;display:flex;gap:12px}
+#typ .bu i{width:20px;height:20px;border-radius:50%;background:#9A9AA5;display:block}
+.lnk{background:#fff;border-radius:22px;overflow:hidden;margin-top:12px;width:600px}
+.lnk .top{height:150px;background:linear-gradient(120deg,#FFD9C7,#FFD0EA 50%,#CFE6FF);display:flex;align-items:center;justify-content:center}
+.lnk .top .lg{width:110px;height:110px}
+.lnk .bt{padding:16px 22px}
+.lnk .bt b{font:800 38px B;display:block;letter-spacing:-.02em}
+.lnk .bt span{font:400 30px I;color:#55555a}
+.chat .in{position:absolute;left:0;right:0;bottom:0;height:190px;background:#1B1B21;z-index:3;border-top:2px solid #2A2A31}
+.chat .in .f{position:absolute;left:40px;right:160px;top:34px;height:96px;border-radius:48px;background:#2A2A31;color:#fff;font:400 42px/96px I;padding:0 36px;white-space:nowrap;overflow:hidden}
+.chat .in .f.ph{color:#77777f}
+.chat .in .s{position:absolute;right:40px;top:34px;width:96px;height:96px;border-radius:50%;background:#FFC2A6;display:flex;align-items:center;justify-content:center;font:800 50px B;color:#0B0B0B}
+#dim{position:absolute;inset:0;background:#000;opacity:0;z-index:5;pointer-events:none}
+/* ---------- app ---------- */
+.app{background:#fff}
+.app .card{position:absolute;left:70px;right:70px;top:520px;padding:50px 54px}
+.app .lab{display:flex;align-items:center;gap:26px;margin-bottom:34px}
+.app .lab img{width:120px}
+.app .lab b{font:800 70px/1 B;letter-spacing:-.045em;display:block}
+.app .lab small{font:400 34px I;color:#77777c;display:block;margin-top:8px}
+.vr{position:relative;border:2px solid #EEE;border-radius:24px;padding:22px 28px;margin-bottom:16px;font:800 46px B;letter-spacing:-.02em;overflow:hidden}
+.vr i{position:absolute;left:0;top:0;bottom:0;background:#FFE2D4;z-index:0}
+.vr span,.vr u{position:relative;text-decoration:none}
+.vr u{float:right;font:400 38px I;color:#55555a;margin-top:6px}
+.vr.win{border-color:#0B0B0B}
+.ck{width:58px;height:58px;border-radius:50%;background:#0B0B0B;color:#fff;display:inline-flex;align-items:center;justify-content:center;font:800 34px B;flex:none}
+.rw{display:flex;align-items:center;gap:24px;padding:22px 0;border-top:2px solid #EEE;font:400 44px I}
+.rw b{font:800 46px B;letter-spacing:-.02em}
+.rw .ck{margin-left:auto}
+.foot{margin-top:28px;font:800 44px B;letter-spacing:-.02em}
+.foot em{padding:0 .1em}
+/* ---------- sous-titres ---------- */
+#cap{position:absolute;left:60px;right:60px;top:300px;text-align:center;z-index:20}
+#cap span{display:inline-block;background:#fff;color:#0B0B0B;font:800 90px/1.05 B;letter-spacing:-.04em;padding:14px 34px 20px;border-radius:26px;box-shadow:0 18px 40px -16px rgba(0,0,0,.55),0 0 0 3px #0B0B0B}
+#cap.lt{top:300px}
+</style></head><body>
+<div id="cam">
+ <!-- 1. écran verrouillé, chaos -->
+ <div class="scr lock" id="L1"><div class="wall"></div>
+  <div class="date">mercredi 30 décembre</div><div class="clock">23:47</div>
+  <div id="cnt"><span id="cntv">147 messages</span></div>
+  <div class="stack" id="stk"></div>
+ </div>
+ <!-- 2. discussion -->
+ <div class="scr chat" id="C">
+  <div class="hd"><div class="sb"><span id="sbt">23:47</span><span>●●● 5G</span></div>
+   <div class="gr"><span class="bk">‹</span><div class="gi"><img src="../pic/noel.webp"></div><div><b>Réveillon 2026</b><small>14 membres</small></div><div id="unr">312</div></div></div>
+  <div id="msgs"></div>
+  <div class="in"><div class="f ph" id="inp">Message</div><div class="s">↑</div></div>
+  <div id="dim"></div>
+ </div>
+ <!-- 3. l'app -->
+ <div class="scr app" id="A1"><div id="bg"></div>
+  <div class="card"><div class="lab"><img src="../pic/dates.webp"><div><b>La date</b><small>Réveillon 2026 · vote clos</small></div></div>
+   <div class="vr"><i id="b0"></i><span>30 déc.</span><u id="vn0">0</u></div>
+   <div class="vr win" id="vw"><i id="b1"></i><span>31 déc.</span><u id="vn1">0</u></div>
+   <div class="vr"><i id="b2"></i><span>1er janv.</span><u id="vn2">0</u></div>
+   <div class="foot" id="f1"><span class="ck">✓</span>&nbsp; <em>14 sur 14</em> ont voté</div></div></div>
+ <div class="scr app" id="A2"><div id="bg"></div>
+  <div class="card"><div class="lab"><img src="../pic/apporter.webp"><div><b>Qui apporte quoi</b><small>Réveillon 2026</small></div></div>
+   <div id="rows2"></div><div class="foot"><em>16 sur 16</em> pris</div></div></div>
+ <div class="scr app" id="A3"><div id="bg"></div>
+  <div class="card"><div class="lab"><img src="../pic/lieu.webp"><div><b>Les infos</b><small>Réveillon 2026</small></div></div>
+   <div id="rows3"></div></div></div>
+ <!-- 4. écran verrouillé, calme -->
+ <div class="scr lock" id="L2"><div class="wall"></div>
+  <div class="date">mercredi 30 décembre</div><div class="clock">23:54</div>
+  <div class="stack" style="top:820px"><div class="nt" id="pn"><div class="ic"><div style="width:70px;height:70px" id="plg"></div></div><div class="w"><b>planklub</b><div class="tx">Réveillon 2026 : 14 sur 14 ont répondu. Tout est calé.</div></div><div class="tm">maint.</div></div></div>
+ </div>
+</div>
+<div id="cap"></div>
+<div id="grain" style="opacity:.06"></div>
+<script>window.LOGO = `__LOGO__`;</script><script src="base.js"></script>
+<script>
+const LG = window.LOGO;
+$('#plg').innerHTML = LG;
+// --- notifications de l'écran verrouillé
+const NT = [['Sam','bon on fait quoi demain soir ??'],['Léa','chez qui ?'],['Hugo','moi je suis ok pour tout'],['Inès','on est combien ??'],['Karim','qui ramène le pain'],['Max','vous avez dit quoi, 200 messages là']];
+NT.forEach(([n, s], i) => { const d = document.createElement('div'); d.className = 'nt'; d.id = 'n' + i;
+  d.innerHTML = `<div class="ic"><img src="../pic/noel.webp"></div><div class="w"><b>Réveillon 2026</b><div class="tx">${n} : ${s}</div></div><div class="tm">maint.</div>`; $('#stk').appendChild(d); });
+// --- messages (t, nom, texte | spécial)
+const M = [
+ [1.35,'Sam','bon on fait quoi demain soir ??'],
+ [1.75,'Léa','chez qui ?'],
+ [2.10,'Hugo','moi je suis ok pour tout'],
+ [2.32,'Inès','ok pour tout aussi'],
+ [2.52,'Max','pareil, ok pour tout'],
+ [2.70,'Julie','ok pour tout'],
+ [3.60,'Sam','POLL'],
+ [4.40,'Nora','on est combien finalement ?'],
+ [4.62,'Karim','je peux venir avec Max ?'],
+ [4.82,'Léo','c’est qui Max'],
+ [5.00,'Clara','qui ramène le pain ??'],
+ [5.15,'Hugo','j’ai pas suivi, on fait quoi ?'],
+ [5.30,'Léa','on revote ?'],
+ [5.43,'Inès','attendez je lis tout'],
+ [5.55,'Max','vous avez dit quoi ? 300 messages là'],
+ [6.15,'ME','Bon. Qui s’en occupe ?'],
+ [6.55,'SEEN',''],
+ [8.75,'LINK','']];
+const box = $('#msgs');
+M.forEach(([t, n, s], i) => {
+  const d = document.createElement('div'); d.id = 'm' + i;
+  if (s === 'POLL') { d.className = 'm'; d.innerHTML = `${av('Sam')}<div class="bu poll"><small style="color:${AV.Sam}">Sam</small><div class="q">Sondage : on fait où ?</div>
+    <div class="o"><i style="width:7%"></i><span>Chez Léa</span><em2>1</em2></div><div class="o"><i style="width:7%"></i><span>Chez Hugo</span><em2>1</em2></div><div class="o"><i style="width:0"></i><span>Chez Inès</span><em2>0</em2></div><div class="f">2 votes sur 14</div></div>`; }
+  else if (n === 'ME') { d.className = 'm me'; d.innerHTML = `<div class="bu">${s}</div>`; }
+  else if (n === 'SEEN') { d.innerHTML = `<div id="seen">Vu par 14</div><div id="typ">${av('Léa')}<div class="bu"><i></i><i></i><i></i></div></div>`; }
+  else if (n === 'LINK') { d.className = 'm me'; d.innerHTML = `<div class="bu">On fait tout là, 2 min chacun :<div class="lnk"><div class="top"><div class="lg">${LG}</div></div><div class="bt"><b>Réveillon 2026</b><span>planklub.com</span></div></div></div>`; }
+  else { d.className = 'm'; d.innerHTML = `${av(n)}<div class="bu"><small style="color:${AV[n]}">${n}</small>${s}</div>`; }
+  box.appendChild(d);
+});
+const R2 = [['Clara','Le pain'],['Max','Le champagne'],['Karim','La raclette'],['Léa','Le dessert'],['Hugo','Les enceintes']];
+$('#rows2').innerHTML = R2.map(([n, s], i) => `<div class="rw" id="q${i}">${av(n)}<b>${s}</b><span class="ck">✓</span></div>`).join('');
+const R3 = [['Où','chez Hugo'],['Quand','31 déc., 20 h'],['Code porte','4512'],['Max','bienvenu']];
+$('#rows3').innerHTML = R3.map(([a, b], i) => `<div class="rw" id="r${i}"><b>${a}</b><span style="margin-left:auto">${b}</span></div>`).join('');
+
+const CAPS = [[0,1.3,'Le groupe du réveillon'],[1.3,2.88,'30 déc., 23 h 47'],[2.88,3.6,'Très utile, merci.'],[3.6,4.4,'2 votes. Sur 14.'],[4.4,5.85,'La veille. Rien n’est calé.'],
+  [6.5,7.95,'Vu par 14. Zéro réponse.'],[7.95,8.85,'Plan B.'],[8.9,11.0,'7 minutes plus tard'],[11.0,12.6,'On se voit bientôt&nbsp;?']];
+const LINK = 'planklub.com/reveillon-2026';
+// --- sons
+const C = [];
+for (let i = 0; i < 18; i++) C.push([i * .065, i % 3 ? 'buzz' : 'pop']);
+C.push([1.15, 'whoosh']);
+M.forEach(([t, n]) => { if (n !== 'SEEN' && n !== 'LINK') C.push([t, n === 'ME' ? 'send' : 'pop']); });
+C.push([2.88, 'thud'], [3.6, 'thud'], [5.85, 'scratch'], [6.55, 'tick'], [6.9, 'type'], [7.5, 'type']);
+for (let i = 0; i < LINK.length; i += 2) C.push([8.0 + i * .022, 'type']);
+C.push([8.75, 'send'], [8.85, 'whoosh'], [9.25, 'ding'], [9.75, 'swoosh']);
+R2.forEach((_, i) => C.push([9.95 + i * .13, 'tick']));
+C.push([10.45, 'swoosh']); R3.forEach((_, i) => C.push([10.6 + i * .1, 'tick']));
+C.push([11.0, 'whoosh'], [11.3, 'ding']);
+window.CUES = C; window.MUSIC = 'p1'; window.DUR = 12.6;
+
+// petit outil : « coup de zoom » (monte vite, tient, redescend)
+function punch(t, a, b, s) { if (t < a || t > b + .2) return 0; const i = seg(t, a, a + .12), o = seg(t, b, b + .2); return s * i * (1 - o); }
+let lastCap = -1;
+function render(t) {
+  // ---- quel écran
+  const show = (id, on) => { $('#' + id).style.display = on ? 'block' : 'none'; };
+  show('L1', t < 1.3); show('C', t >= 1.3 && t < 8.9); show('A1', t >= 8.9 && t < 9.75); show('A2', t >= 9.75 && t < 10.45); show('A3', t >= 10.45 && t < 11.0); show('L2', t >= 11.0);
+  let sc = 1, ox = 540, oy = 960, rot = 0, sx = 0, sy = 0;
+  // ---- 1. écran verrouillé
+  if (t < 1.3) {
+    const n = Math.round(147 + (312 - 147) * cl(t / 1.05) ** 1.3);
+    $('#cntv').textContent = n + ' messages';
+    NT.forEach((_, i) => { const el = $('#n' + (NT.length - 1 - i)); const at = i < 4 ? -1 : (i - 4) * .3; const p = cl((t - at) / .14);
+      css(el, { opacity: p, transform: `translateY(${(1 - eo(p)) * -120}px) scale(${.92 + .08 * eb(p)})` }); });
+    const k = Math.floor(t / .065); sx = (k % 2 ? 1 : -1) * 9; sy = (k % 3 - 1) * 5; rot = (k % 2 ? .4 : -.4);
+    sc = 1 + .05 * t;
+    const u = seg(t, 1.12, 1.3); sy += -u * 1900; // glisse vers le haut (déverrouillage)
+  }
+  // ---- 2. discussion
+  if (t >= 1.3 && t < 8.9) {
+    const H = [], Y = []; let acc = 0;
+    M.forEach(([at, n], i) => { const el = $('#m' + i); Y.push(acc); H.push(el.offsetHeight + (n === 'SEEN' ? 0 : 20)); acc += H[i];
+      pop(el, t, at, .18, 24); });
+    let shown = 0; M.forEach(([at]) => { if (at <= t) shown++; });
+    const view = 1920 - 250 - 190 - 30;
+    let total = 0; for (let i = 0; i < shown; i++) total += H[i];
+    const lastH = shown ? H[shown - 1] * (1 - seg(t, M[shown - 1][0], M[shown - 1][0] + .18)) : 0;
+    const off = Math.max(0, total - lastH - view);
+    box.style.transform = `translateY(${-off}px)`;
+    $('#unr').textContent = t < 5.85 ? Math.round(312 + (t - 1.3) * 60) : 586;
+    $('#unr').style.opacity = t < 6.1 ? 1 : 0;
+    $('#sbt').textContent = t < 4.4 ? '23:47' : t < 8 ? '23:49' : '23:50';
+    // typing visible 6.9–7.3 et 7.5–7.85
+    const ty = (t > 6.9 && t < 7.3) || (t > 7.5 && t < 7.85); $('#typ').style.visibility = ty ? 'visible' : 'hidden';
+    $('#typ').querySelectorAll('i').forEach((d, j) => d.style.transform = `translateY(${-8 * Math.max(0, Math.sin(t * 14 - j))}px)`);
+    $('#seen').style.opacity = cl((t - 6.55) / .1);
+    // champ de saisie
+    const inp = $('#inp');
+    if (t >= 8.0 && t < 8.75) { const k = Math.min(LINK.length, Math.floor((t - 8.0) / .022)); inp.textContent = LINK.slice(0, k); inp.className = 'f'; }
+    else { inp.textContent = 'Message'; inp.className = 'f ph'; }
+    // caméra : coups de zoom sur les « ok pour tout » et le sondage
+    const ym = (i) => 250 + Y[i] - off + H[i] / 2;
+    const p1 = punch(t, 2.88, 3.45, .42), p2 = punch(t, 3.68, 4.25, .35), p3 = punch(t, 6.15, 7.9, .0);
+    if (p1) { sc += p1; oy = (ym(2) + ym(5)) / 2; ox = 380; }
+    if (p2) { sc += p2; oy = ym(6); ox = 420; }
+    // montée de tension : léger zoom continu + tremblement qui augmente
+    if (t < 5.85) { sc += .04 * seg(t, 4.4, 5.85, (x) => x); const a = 7 * seg(t, 4.4, 5.85, (x) => x * x); sx += Math.sin(t * 71) * a; sy += Math.cos(t * 53) * a; rot += Math.sin(t * 37) * a * .08; }
+    // gel : désaturé, puis lente poussée vers le message « Vu par 14 »
+    const fr = t >= 5.85 && t < 8.0;
+    $('#C').style.filter = fr ? 'grayscale(1) brightness(.85)' : 'none';
+    if (t >= 6.15 && t < 8.0) { sc += .18 * seg(t, 6.15, 7.95, (x) => x); oy = 1500; ox = 760; }
+    if (t >= 5.85 && t < 5.95) { sx += 20; }
+    // transition de sortie (8.75 → 8.9) : zoom avant violent
+    if (t > 8.75) { sc += 1.5 * seg(t, 8.78, 8.9, (x) => x * x); oy = 1400; ox = 700; }
+  }
+  // ---- 3. l'app
+  if (t >= 8.9 && t < 9.75) { const a = 8.9; const e = seg(t, a, a + .22, eb); sc = 1.12 - .12 * e; sy = (1 - e) * 120;
+    const v = seg(t, a + .2, a + .6, eo); [[1, 0], [14, 1], [0, 2]].forEach(([n, i]) => { $('#b' + i).style.width = (n / 14 * 100 * v) + '%'; $('#vn' + i).textContent = Math.round(n * v) + ' vote' + (Math.round(n * v) > 1 ? 's' : ''); });
+    const f = seg(t, a + .35, a + .5, eb); $('#f1').style.transform = `scale(${.8 + .2 * f})`; $('#f1').style.opacity = f; }
+  if (t >= 9.75 && t < 10.45) { const a = 9.75; const e = seg(t, a, a + .18, eb); sc = 1.1 - .1 * e; sx = (1 - e) * 200;
+    R2.forEach((_, i) => { const el = $('#q' + i); const p = seg(t, a + .2 + i * .13, a + .32 + i * .13, eb); el.querySelector('.ck').style.transform = `scale(${p})`; el.style.opacity = .3 + .7 * cl((t - a - .2 - i * .13) / .08); }); }
+  if (t >= 10.45 && t < 11.0) { const a = 10.45; const e = seg(t, a, a + .18, eb); sc = 1.1 - .1 * e; sx = (1 - e) * -200;
+    R3.forEach((_, i) => pop($('#r' + i), t, a + .15 + i * .1, .15, 30)); }
+  // ---- 4. calme
+  if (t >= 11.0) { const e = seg(t, 11.0, 11.25); sy = (1 - e) * 1900; const p = seg(t, 11.3, 11.6, eb); css($('#pn'), { opacity: p, transform: `translateY(${(1 - p) * -100}px) scale(${.92 + .08 * p})` }); sc = 1 + .03 * seg(t, 11, 12.6, (x) => x); }
+  css($('#cam'), { transformOrigin: `${ox}px ${oy}px`, transform: `translate(${sx}px,${sy}px) rotate(${rot}deg) scale(${sc})` });
+  // ---- sous-titres
+  let ci = CAPS.findIndex(([a, b]) => t >= a && t < b);
+  const cap = $('#cap');
+  if (ci < 0) { cap.style.opacity = 0; } else {
+    cap.innerHTML = '<span>' + CAPS[ci][2] + '</span>'; const p = seg(t, CAPS[ci][0], CAPS[ci][0] + .16, eb);
+    css(cap, { opacity: 1, transform: `scale(${.7 + .3 * p}) rotate(${(ci % 2 ? 1 : -1) * 1.5}deg)` });
+    cap.style.top = t < 1.3 ? '470px' : (t >= 8.9 && t < 11) ? '250px' : (t >= 11 ? '480px' : '330px');
+  }
+}
+</script></body></html>
