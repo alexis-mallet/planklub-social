@@ -1,0 +1,84 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="fetes.css">
+<style>body{background:#0B0B0E}</style></head><body>
+<!-- F3 « 28 virements » : les comptes du lendemain de réveillon -->
+<div id="cam">
+ <div class="scr chat" id="C">
+  <div class="hd"><div class="sb"><span id="sbt">14:12</span><span>●●● 5G</span></div>
+   <div class="gr"><span class="bk">‹</span><div class="gi"><img src="../pic/cagnotte.webp"></div><div><b>Réveillon 2026</b><small>12 membres</small></div></div></div>
+  <div id="msgs"></div>
+  <div class="chips"><div class="chip bad" id="c0">Virements à faire<b id="v0">0</b></div></div>
+  <div class="in"><div class="f ph" id="inp">Message</div><div class="s">↑</div></div>
+ </div>
+ <div class="scr app" id="A1"><div id="bg"></div>
+  <div class="card" style="top:400px"><div class="lab"><img src="../pic/cagnotte.webp"><div><b>Qui doit quoi</b><small>Réveillon 2026 · 1 135 € de dépenses</small></div></div>
+   <div class="big"><span class="strike" id="s28">28</span>&nbsp;<span id="n7" style="opacity:0">7</span> <span style="font-size:60px;letter-spacing:-.03em">virements</span></div>
+   <div id="rows" style="margin-top:20px"></div></div></div>
+ <div class="scr lock" id="L"><div class="wall"></div>
+  <div class="date">vendredi 1er janvier</div><div class="clock">14:21</div>
+  <div class="stack" style="top:820px"><div class="nt" id="pn"><div class="ic"><div style="width:70px;height:70px" id="plg"></div></div><div class="w"><b>planklub</b><div class="tx">Réveillon 2026 : tout le monde est remboursé.</div></div><div class="tm">maint.</div></div></div>
+ </div>
+</div>
+<div id="cap"></div>
+<div id="grain" style="opacity:.06"></div>
+<script>window.LOGO = `__LOGO__`;</script><script src="base.js"></script><script src="fetes.js"></script>
+<script>
+$('#plg').innerHTML = LG;
+window.VIEW = 1920 - 250 - 190 - 140;
+const rc = (lines, tot) => `<div class="rc">${lines.map(([a, b]) => `<div class="l"><span>${a}</span><span>${b}</span></div>`).join('')}<div class="l tt"><span>TOTAL</span><span>${tot}</span></div></div>`;
+const SH = `<div class="sh"><span class="h">Qui</span><span class="h">Payé</span><span class="h">Doit</span><span class="h">Solde</span>
+<span>Sam</span><span>312,40</span><span>94,60</span><span class="e">#####</span><span>Léa</span><span>186,00</span><span class="e">#REF!</span><span>91,4</span>
+<span>Hugo</span><span>480</span><span>94,6</span><span class="e">#DIV/0!</span><span>Max</span><span>64</span><span class="e">#####</span><span>-30,6</span></div>`;
+const M = [
+ [-2, 'Léa', 'meilleur réveillon de ma vie'],
+ [-1, 'Hugo', 'qui a mes clés de voiture ?'],
+ [0.00, 'Sam', 'HTML:les courses :' + rc([['Raclette x4', '58,90'], ['Charcuterie', '41,20'], ['Pain x6', '9,60'], ['Boissons', '87,30'], ['Divers', '115,40']], '312,40 €')],
+ [0.65, 'Léa', 'j’ai avancé le champagne : 186 €'],
+ [0.90, 'Hugo', 'la location c’était moi, 480 €'],
+ [1.15, 'Max', 'et les pizzas du 1er ? 64 €'],
+ [1.40, 'Inès', 'HTML:' + rc([['Glaçons', '12,00'], ['Gobelets', '8,80'], ['Cotillons', '72,00']], '92,80 €')],
+ [2.40, 'ME', 'je vous fais un tableau'],
+ [2.80, 'ME', 'HTML:' + SH],
+ [3.30, 'Karim', 'le tableau est faux'],
+ [3.50, 'Hugo', 'j’ai pas mangé de raclette moi'],
+ [3.70, 'Julie', 'je suis partie à 1 h, je paie pareil ?'],
+ [3.90, 'Nora', 'qui a payé les glaçons ?'],
+ [4.10, 'Léo', 'je dois combien du coup ?'],
+ [4.30, 'Clara', 'à qui ?'],
+ [5.90, 'Hugo', 'du coup je dois combien ?'],
+ [8.10, 'ME', 'LINK:Réveillon 2026 · les comptes'],
+];
+buildChat(M);
+const R = [['Hugo', 'Sam', '42,50 €'], ['Léo', 'Hugo', '94,60 €'], ['Clara', 'Léa', '61,20 €'], ['Julie', 'Hugo', '70,30 €'], ['Nora', 'Sam', '94,60 €']];
+$('#rows').innerHTML = R.map(([a, b, s], i) => `<div class="rw" id="q${i}" style="padding:14px 0">${av(a)}<b>${a}</b><span style="opacity:.5;margin:0 6px">→</span>${av(b)}<b>${b}</b><span style="margin-left:auto">${s}</span></div>`).join('');
+const SCREENS = [['C', 0, 8.6], ['A1', 8.6, 11.0], ['L', 11.0, 99]];
+const CAPS = [[0, 1.3, '1er janvier, 14 h'], [1.3, 2.4, 'Les comptes.'], [2.4, 3.3, '« Je fais un tableau »'], [3.3, 4.6, 'Le tableau est faux.'],
+  [4.6, 5.75, '28 virements.'], [5.75, 7.3, '15 janvier.'], [7.3, 8.6, 'Plan B.'], [8.6, 11.0, '7 virements. Fini.', 250], [11.0, 12.8, 'Bonne année quand même.', 480]];
+const LINK = 'planklub.com/reveillon-2026';
+window.SND = [
+ [0.00, 'soft/receive', .45], [0.65, 'soft/receive', .3], [1.15, 'soft/receive', .3], [1.40, 'soft/receive', .3], [2.40, 'soft/send', .35], [2.80, 'soft/send', .35],
+ [3.30, 'soft/error', .35], [3.90, 'soft/receive', .25], [4.60, 'soft/warning', .45], [5.75, 'soft/info', .35], [5.90, 'soft/receive', .35],
+ [7.35, 'mechanical/typing', .3], [8.10, 'soft/send', .45], [9.10, 'soft/delete', .35], [9.35, 'soft/success', .45], [11.0, 'soft/swipe', .4], [11.3, 'soft/notification', .5]];
+window.DUR = 12.8;
+function extra(t, cam) {
+  if (t < 8.6) {
+    const ym = renderChat(t, M);
+    const n = t < 4.6 ? 0 : Math.round(28 * seg(t, 4.6, 5.1, eo)); $('#v0').textContent = n;
+    const cp = seg(t, 4.6, 4.8, eb); css($('#c0'), { opacity: t < 4.6 ? 0 : 1, transform: `scale(${.6 + .4 * cp + .2 * punch(t, 4.6, 4.75, 1)})` });
+    $('#C').style.filter = t >= 5.75 && t < 7.3 ? 'grayscale(1) brightness(.85)' : 'none';
+    $('#sbt').textContent = t < 5.75 ? '14:12' : '15 janv.';
+    typeInput(t, 7.35, 8.1, LINK);
+    if (t < .5) { cam.sc += .35 * (1 - seg(t, 0, .5)); cam.oy = ym(2); cam.ox = 300; }
+    const p2 = punch(t, 2.8, 3.25, .35); if (p2) { cam.sc += p2; cam.oy = ym(8); cam.ox = 150; }
+    if (t >= 3.3 && t < 4.6) { cam.sc += .04 * seg(t, 3.3, 4.6, (x) => x); shake(cam, t, 5 * seg(t, 3.3, 4.6, (x) => x * x)); }
+    if (t >= 4.6 && t < 5.75) { cam.sc += .3 * seg(t, 4.6, 4.8, eb); cam.oy = 1640; shake(cam, t, 8); }
+    if (t >= 5.9 && t < 7.3) { cam.sc += .22 * seg(t, 5.9, 7.2, (x) => x); cam.oy = ym(15); cam.ox = 90; }
+    if (t > 8.45) { cam.sc += 1.5 * seg(t, 8.45, 8.6, (x) => x * x); cam.oy = 1400; cam.ox = 700; }
+  }
+  if (t >= 8.6 && t < 11.0) {
+    const a = 8.6, e = seg(t, a, a + .22, eb); cam.sc = 1.12 - .12 * e; cam.sy = (1 - e) * 120;
+    $('#s28').style.setProperty('--k', seg(t, a + .45, a + .65)); const q = seg(t, a + .7, a + .9, eb); css($('#n7'), { opacity: q, display: 'inline-block', transform: `scale(${.5 + .5 * q})` });
+    R.forEach((_, i) => pop($('#q' + i), t, a + .95 + i * .14, .18, 30));
+  }
+  if (t >= 11.0) { const e = seg(t, 11.0, 11.25); cam.sy = (1 - e) * 1900; const p = seg(t, 11.3, 11.6, eb); css($('#pn'), { opacity: p, transform: `translateY(${(1 - p) * -100}px) scale(${.92 + .08 * p})` }); cam.sc = 1 + .03 * seg(t, 11, 12.8, (x) => x); }
+}
+</script></body></html>

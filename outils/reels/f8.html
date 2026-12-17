@@ -1,0 +1,75 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="fetes.css">
+<style>body{background:#0B0B0E}</style></head><body>
+<!-- F8 « Hugo a ajouté Clara » : anniversaire surprise -->
+<div id="cam">
+ <div class="scr chat" id="C">
+  <div class="hd"><div class="sb"><span id="sbt">20:31</span><span>●●● 5G</span></div>
+   <div class="gr"><span class="bk">‹</span><div class="gi"><img src="../pic/surprise.webp"></div><div><b>Surprise 30 ans Clara</b><small id="mem">11 membres</small></div></div></div>
+  <div id="msgs"></div>
+  <div class="in"><div class="f ph" id="inp">Message</div><div class="s">↑</div></div>
+ </div>
+ <div class="scr app" id="A1"><div id="bg"></div>
+  <div class="card" style="top:430px"><div class="lab"><img src="../pic/anniversaire.webp"><div><b>Les 30 ans de Clara</b><small>samedi 23 janv. · 20 h</small></div></div>
+   <div class="sbadge" id="sb"><img src="../pic/surprise.webp">Clara ne voit rien</div>
+   <div id="rows"></div></div></div>
+ <div class="scr lock" id="L"><div class="wall"></div>
+  <div class="date">samedi 23 janvier</div><div class="clock">19:12</div>
+  <div class="stack" style="top:820px"><div class="nt" id="pn"><div class="ic"><div style="width:70px;height:70px" id="plg"></div></div><div class="w"><b>planklub</b><div class="tx">Clara : dîner tranquille chez Hugo, 20 h. Rien de spécial.</div></div><div class="tm">maint.</div></div></div>
+ </div>
+</div>
+<div id="cap"></div>
+<div id="grain" style="opacity:.06"></div>
+<script>window.LOGO = `__LOGO__`;</script><script src="base.js"></script><script src="fetes.js"></script>
+<script>
+$('#plg').innerHTML = LG;
+const M = [
+ [-4, 'Léa', 'le gâteau est commandé'],
+ [-3, 'Inès', 'la salle est réservée pour 20 h'],
+ [-2, 'Max', 'elle se doute de rien ?'],
+ [-1, 'Hugo', 'rien du tout'],
+ [0.00, 'x', 'SYS:Hugo a ajouté Clara'],
+ [0.70, 'Karim', 'trop hâte de voir sa tête'],
+ [0.95, 'Léa', 'surtout que personne lui dise'],
+ [1.60, 'Max', 'HUGO'],
+ [1.75, 'Inès', 'HUGO'],
+ [1.90, 'Léa', 'ENLÈVE-LA'],
+ [2.10, 'Hugo', 'quoi ?'],
+ [2.35, 'Hugo', 'ah'],
+ [2.60, 'Hugo', 'je croyais que c’était l’autre Clara'],
+ [3.00, 'Karim', 'y a une autre Clara ??'],
+ [3.25, 'x', 'TYPING:Clara'],
+ [4.40, 'Clara', 'c’est quoi ce groupe ?'],
+ [7.20, 'ME', 'LINK:Les 30 ans de Clara'],
+];
+buildChat(M);
+const HIDE = { 15: 4.4 };
+const R = [['Le gâteau', 'Léa'], ['La salle', 'Inès'], ['Le cadeau', 'cagnotte 11 sur 11'], ['Le discours', 'Max (court)']];
+$('#rows').innerHTML = R.map(([a, b], i) => `<div class="rw" id="r${i}"><b>${a}</b><span style="margin-left:auto;color:#55555a">${b}</span><span class="lockic">✓</span></div>`).join('');
+const SCREENS = [['C', 0, 7.65], ['A1', 7.65, 10.6], ['L', 10.6, 99]];
+const CAPS = [[0, 1.6, 'Hugo a ajouté Clara.'], [1.6, 2.6, 'Dans le groupe surprise.'], [2.6, 3.25, '« L’autre Clara. »'], [3.25, 4.4, 'Clara écrit…'],
+  [4.4, 6.3, 'Surprise annulée.'], [6.3, 7.65, 'Plan B.'], [7.65, 10.6, 'Clara ne voit rien.', 250], [10.6, 12.6, 'Clara ne se doute de rien.', 480]];
+const LINK = 'planklub.com/30-ans-clara';
+window.SND = [
+ [0.00, 'soft/mention', .5], [0.70, 'soft/receive', .3], [0.95, 'soft/receive', .3], [1.60, 'soft/warning', .4], [1.90, 'soft/receive', .35],
+ [2.35, 'soft/receive', .3], [2.60, 'soft/receive', .3], [3.25, 'soft/typing', .3], [4.40, 'soft/error', .5],
+ [6.45, 'mechanical/typing', .3], [7.20, 'soft/send', .45], [7.95, 'soft/lock', .4], [8.3, 'soft/success', .4], [10.6, 'soft/swipe', .4], [10.9, 'soft/notification', .5]];
+window.DUR = 12.6;
+function extra(t, cam) {
+  if (t < 7.65) {
+    const ym = renderChat(t, M, HIDE);
+    $('#m4 .sys').className = 'sys' + (t >= 0 ? ' hot' : '');
+    $('#mem').textContent = t < 0 ? '11 membres' : '12 membres';
+    $('#C').style.filter = t >= 4.4 && t < 6.3 ? 'grayscale(1) brightness(.85)' : 'none';
+    typeInput(t, 6.45, 7.2, LINK);
+    if (t < .7) { cam.sc += .45 * (1 - seg(t, .1, .7, (x) => x)); cam.oy = ym(4); }
+    if (t >= 1.6 && t < 2.35) { cam.sc += .05; shake(cam, t, 9); }
+    const p2 = punch(t, 2.6, 3.2, .3); if (p2) { cam.sc += p2; cam.oy = ym(12); cam.ox = 90; }
+    if (t >= 3.25 && t < 4.4) { cam.sc += .2 * seg(t, 3.25, 4.3, (x) => x); cam.oy = ym(15); cam.ox = 90; }
+    if (t >= 4.4 && t < 4.5) cam.sx += 20;
+    if (t >= 4.4 && t < 6.3) { cam.sc += .3 * seg(t, 4.4, 6.2, (x) => x); cam.oy = ym(15); cam.ox = 90; }
+    if (t > 7.5) { cam.sc += 1.5 * seg(t, 7.5, 7.65, (x) => x * x); cam.oy = 1400; cam.ox = 700; }
+  }
+  if (t >= 7.65 && t < 10.6) { const a = 7.65; appIn(t, a, cam); pop($('#sb'), t, a + .2, .22, 20); R.forEach((_, i) => pop($('#r' + i), t, a + .5 + i * .16, .18, 30)); }
+  if (t >= 10.6) lockIn(t, 10.6, cam, 12.6);
+}
+</script></body></html>

@@ -1,0 +1,85 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="fetes.css">
+<style>body{background:#0B0B0E}</style></head><body>
+<!-- F7 « Faut qu'on se voit » (depuis 2022) -->
+<div id="cam">
+ <div class="scr chat" id="C">
+  <div class="hd"><div class="sb"><span id="sbt">22:10</span><span>●●● 5G</span></div>
+   <div class="gr"><span class="bk">‹</span><div class="gi"><img src="../pic/communaute.webp"></div><div><b>Les potes du lycée</b><small>8 membres</small></div></div></div>
+  <div id="msgs"></div>
+  <div class="chips"><div class="chip bad" id="c0">Sans se voir<b id="v0">0 an</b></div></div>
+  <div class="in"><div class="f ph" id="inp">Message</div><div class="s">↑</div></div>
+ </div>
+ <div class="scr app" id="A1"><div id="bg"></div>
+  <div class="card" style="top:470px"><div class="lab"><img src="../pic/dates.webp"><div><b>La date</b><small>Les potes du lycée · vote clos</small></div></div>
+   <div class="vr"><i id="b0"></i><span>ven. 15 janv.</span><u id="vn0"></u></div>
+   <div class="vr win"><i id="b1"></i><span>sam. 16 janv.</span><u id="vn1"></u></div>
+   <div class="vr"><i id="b2"></i><span>sam. 23 janv.</span><u id="vn2"></u></div>
+   <div class="foot" id="ft"><span class="ck">✓</span>&nbsp; <em>8 sur 8</em> ont voté</div></div></div>
+ <div class="scr lock" id="L"><div class="wall"></div>
+  <div class="date">samedi 16 janvier</div><div class="clock">19:30</div>
+  <div class="stack" style="top:820px"><div class="nt" id="pn"><div class="ic"><div style="width:70px;height:70px" id="plg"></div></div><div class="w"><b>planklub</b><div class="tx">Les potes du lycée : c’est ce soir. 8 sur 8 viennent.</div></div><div class="tm">maint.</div></div></div>
+ </div>
+</div>
+<div id="cap"></div>
+<div id="grain" style="opacity:.06"></div>
+<script>window.LOGO = `__LOGO__`;</script><script src="base.js"></script><script src="fetes.js"></script>
+<script>
+$('#plg').innerHTML = LG;
+window.VIEW = 1920 - 250 - 190 - 140;
+const M = [
+ [-5, 'x', 'SYS:11 mars 2022'],
+ [-4, 'Léa', 'trop bien hier soir'],
+ [-3, 'Hugo', 'on refait ça vite'],
+ [-2, 'Inès', 'promis'],
+ [-1, 'x', 'SYS:12 mars 2022'],
+ [0.00, 'Léa', 'faut qu’on se voit !!'],
+ [0.25, 'Hugo', 'grave !!'],
+ [0.45, 'Inès', 'oui on cale ça'],
+ [1.10, 'x', 'SYS:8 septembre 2023'],
+ [1.20, 'Hugo', 'faut qu’on se voit !!!'],
+ [1.40, 'Léa', 'trop'],
+ [1.58, 'Karim', 'oui on cale ça'],
+ [2.25, 'x', 'SYS:2 février 2025'],
+ [2.35, 'Inès', 'on se voit quand ??'],
+ [2.55, 'Max', 'dès que ça se calme'],
+ [2.72, 'Léa', 'oui on cale ça'],
+ [3.40, 'x', 'SYS:17 décembre 2026'],
+ [3.50, 'Hugo', 'faut qu’on se voit !!!!'],
+ [3.70, 'Léa', 'grave'],
+ [3.88, 'Inès', 'oui on cale ça'],
+ [7.20, 'ME', 'LINK:Les potes du lycée'],
+];
+buildChat(M);
+const SCREENS = [['C', 0, 7.65], ['A1', 7.65, 10.6], ['L', 10.6, 99]];
+const CAPS = [[0, 1.1, '2022.'], [1.1, 2.25, '2023.'], [2.25, 3.4, '2025.'], [3.4, 4.4, '2026.'],
+  [4.4, 6.3, '4 ans de « on cale ça ».'], [6.3, 7.65, 'Plan B.'], [7.65, 10.6, '7 minutes plus tard.', 250], [10.6, 12.6, 'Après 4 ans.', 480]];
+const LINK = 'planklub.com/potes-du-lycee';
+const YRS = [[0, 0], [1.1, 1], [2.25, 3], [3.4, 4]];
+window.SND = [
+ [0.00, 'soft/receive', .45], [0.45, 'soft/receive', .3], [1.10, 'soft/swipe', .4], [1.20, 'soft/receive', .35], [1.58, 'soft/receive', .3],
+ [2.25, 'soft/swipe', .4], [2.35, 'soft/receive', .35], [2.72, 'soft/receive', .3], [3.40, 'soft/swipe', .45], [3.50, 'soft/receive', .35], [3.88, 'soft/receive', .3],
+ [4.40, 'soft/error', .45], [6.45, 'mechanical/typing', .3], [7.20, 'soft/send', .45], [7.95, 'soft/success', .4], [10.6, 'soft/swipe', .4], [10.9, 'soft/notification', .5]];
+window.DUR = 12.6;
+function extra(t, cam) {
+  if (t < 7.65) {
+    const ym = renderChat(t, M);
+    let y = 0, k = 0; YRS.forEach(([a, n]) => { if (a <= t) y = n; k = Math.max(k, punch(t, a, a + .1, 1)); });
+    $('#v0').textContent = y + (y > 1 ? ' ans' : ' an'); $('#c0').style.transform = `scale(${1 + .3 * k})`;
+    $('#C').style.filter = t >= 4.4 && t < 6.3 ? 'grayscale(1) brightness(.85)' : 'none';
+    typeInput(t, 6.45, 7.2, LINK);
+    // à chaque saut d'année : coup de zoom sur le bandeau de date + petit flash
+    [[1.10, 8], [2.25, 12], [3.40, 16]].forEach(([a, i]) => { const p = punch(t, a, a + .35, .15); if (p) { cam.sc += p; cam.oy = ym(i); } });
+    if (t < .4) cam.sc += .2 * (1 - seg(t, 0, .4));
+    if (t >= 3.4 && t < 4.4) shake(cam, t, 6 * seg(t, 3.4, 4.4, (x) => x * x));
+    if (t >= 4.4 && t < 4.5) cam.sx += 20;
+    if (t >= 4.4 && t < 6.3) { cam.sc += .25 * seg(t, 4.4, 6.2, (x) => x); cam.oy = ym(19); cam.ox = 90; }
+    if (t > 7.5) { cam.sc += 1.5 * seg(t, 7.5, 7.65, (x) => x * x); cam.oy = 1400; cam.ox = 700; }
+  }
+  if (t >= 7.65 && t < 10.6) {
+    const a = 7.65; appIn(t, a, cam);
+    const v = seg(t, a + .2, a + .8, eo); [[1, 0], [7, 1], [0, 2]].forEach(([n, i]) => { $('#b' + i).style.width = (n / 8 * 100 * v) + '%'; const r = Math.round(n * v); $('#vn' + i).textContent = r + ' vote' + (r > 1 ? 's' : ''); });
+    const f = seg(t, a + .8, a + 1.0, eb); css($('#ft'), { opacity: f, transform: `scale(${.8 + .2 * f})` });
+  }
+  if (t >= 10.6) lockIn(t, 10.6, cam, 12.6);
+}
+</script></body></html>

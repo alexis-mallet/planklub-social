@@ -1,0 +1,99 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="fetes.css">
+<style>body{background:#0B0B0E}</style></head><body>
+<!-- F1 « Mauvais groupe » : cadeau commun + mode surprise -->
+<div id="cam">
+ <div class="scr chat" id="C">
+  <div class="hd"><div class="sb"><span id="sbt">21:14</span><span>●●● 5G</span></div>
+   <div class="gr"><span class="bk">‹</span><div class="gi"><img src="../pic/noel.webp"></div><div><b>Famille</b><small>Papa, Maman, Léa, Hugo +5</small></div></div></div>
+  <div id="msgs"></div>
+  <div class="menu" id="menu"><div>Répondre</div><div>Copier</div><div class="red">Supprimer pour tous</div></div>
+  <div class="tap" id="tap"></div>
+  <div class="in"><div class="f ph" id="inp">Message</div><div class="s">↑</div></div>
+ </div>
+ <div class="scr app" id="A1"><div id="bg"></div>
+  <div class="card" style="top:430px"><div class="lab"><img src="../pic/cadeau.webp"><div><b>Cadeau de Papa</b><small>Noël 2026 · cagnotte</small></div></div>
+   <div class="sbadge" id="sb"><img src="../pic/surprise.webp">Papa ne voit rien</div>
+   <div class="big" id="amt">0 €</div><div style="font:400 38px I;color:#66666b">sur 360 €</div>
+   <div class="bar"><i id="bar"></i></div>
+   <div id="rows"></div>
+   <div class="foot" id="ft"><span class="ck">✓</span>&nbsp; <em>9 sur 9</em> ont participé</div></div></div>
+ <div class="scr lock" id="L"><div class="wall"></div>
+  <div class="date">jeudi 24 décembre</div><div class="clock">19:58</div>
+  <div class="stack" style="top:820px"><div class="nt" id="pn"><div class="ic"><div style="width:70px;height:70px" id="plg"></div></div><div class="w"><b>planklub</b><div class="tx">Cadeau de Papa : 9 sur 9 ont participé. Papa ne voit toujours rien.</div></div><div class="tm">maint.</div></div></div>
+ </div>
+</div>
+<div id="cap"></div>
+<div id="grain" style="opacity:.06"></div>
+<script>window.LOGO = `__LOGO__`;</script><script src="base.js"></script><script src="fetes.js"></script>
+<script>
+Object.assign(AV, { Papa: '#2E6BE6', Maman: '#D9468F' });
+$('#plg').innerHTML = LG;
+const M = [
+ [-6, 'Maman', 'Vous arrivez à quelle heure le 24 ?'],
+ [-5, 'Léa', 'vers 19 h'],
+ [-4, 'Hugo', 'pareil'],
+ [-3, 'Maman', 'Qui fait la bûche cette année ?'],
+ [-2, 'Papa', 'Pas moi !!'],
+ [-1, 'Inès', 'on verra ça demain'],
+ [0.00, 'ME', 'On se cotise pour la montre de Papa ? 40 € chacun'],
+ [0.40, 'Papa', 'SEEN:Vu par Papa'],
+ [0.55, 'Papa', 'TYPING:Papa'],
+ [2.60, 'Papa', 'c’était quoi le message ?'],
+ [3.00, 'Maman', 'quelle montre ?'],
+ [3.30, 'Léa', 'c’était pas pour le groupe cousins ??'],
+ [3.60, 'Hugo', '40 € ok pour moi'],
+ [3.85, 'Inès', 'on avait dit 30 non ?'],
+ [4.10, 'Karim', 'je peux mettre 20 ?'],
+ [4.35, 'Léo', 'c’est quelle montre ?'],
+ [4.60, 'Max', 'Papa tu lis pas hein'],
+ [4.85, 'Clara', 'j’ai déjà viré à qui du coup ?'],
+ [5.50, 'Papa', 'Je n’ai rien vu.'],
+ [8.10, 'ME', 'LINK:Cadeau de Papa'],
+];
+buildChat(M);
+const HIDE = { 8: 2.6 }; // la bulle « Papa écrit » disparaît quand son message arrive
+const R = [['Léa', '40 €'], ['Hugo', '40 €'], ['Inès', '40 €'], ['Karim', '40 €'], ['Max', '40 €']];
+$('#rows').innerHTML = R.map(([n, s], i) => `<div class="rw" id="q${i}" style="padding:14px 0">${av(n)}<b>${n}</b><span style="margin-left:auto">${s}</span><span class="ck" style="margin-left:24px">✓</span></div>`).join('');
+const SCREENS = [['C', 0, 8.6], ['A1', 8.6, 10.9], ['L', 10.9, 99]];
+const CAPS = [[0, 1.3, 'Mauvais groupe.'], [1.3, 2.6, 'Supprimer. Vite.'], [2.6, 3.85, 'Trop tard.'], [3.85, 5.35, 'Ça empire.'],
+  [5.5, 7.2, 'Papa a tout vu.'], [7.2, 8.6, 'Plan B.'], [8.6, 10.9, 'Papa ne voit rien.', 250], [10.9, 12.8, 'Joyeux Noël, Papa.', 480]];
+const LINK = 'planklub.com/cadeau-papa';
+window.SND = [
+ [0.00, 'soft/send', .5], [0.55, 'soft/typing', .25], [1.45, 'soft/long-press', .4], [1.95, 'soft/delete', .45],
+ [2.60, 'soft/receive', .45], [3.30, 'soft/receive', .3], [4.10, 'soft/receive', .3], [4.85, 'soft/receive', .3],
+ [5.35, 'soft/error', .4], [7.35, 'mechanical/typing', .3], [8.10, 'soft/send', .45], [8.95, 'soft/success', .45],
+ [10.9, 'soft/swipe', .4], [11.2, 'soft/notification', .5]];
+window.DUR = 12.8;
+function extra(t, cam) {
+  if (t < 8.6) {
+    const ym = renderChat(t, M, HIDE);
+    // message supprimé
+    const me = $('#m6 .bu'); me.innerHTML = t < 1.95 ? M[6][2] : '<span class="del">Vous avez supprimé ce message</span>';
+    // menu « appui long »
+    const mp = t >= 1.35 && t < 2.0 ? seg(t, 1.35, 1.5, eb) : 0; const mn = $('#menu');
+    css(mn, { top: (ym(6) + 70) + 'px', opacity: mp ? 1 : 0, transform: `scale(${.6 + .4 * mp})` });
+    const tp = $('#tap'); const tk = t >= 1.8 && t < 2.0 ? 1 - seg(t, 1.8, 2.0) : 0;
+    css(tp, { left: '700px', top: (ym(6) + 70 + 230) + 'px', opacity: tk, transform: `scale(${1 - .3 * tk})` });
+    $('#C').style.filter = t >= 5.35 && t < 7.2 ? 'grayscale(1) brightness(.85)' : 'none';
+    typeInput(t, 7.35, 8.1, LINK);
+    $('#sbt').textContent = t < 5.35 ? '21:14' : '21:16';
+    // caméra
+    const p1 = punch(t, 0.4, 1.25, .38); if (p1) { cam.sc += p1; cam.oy = ym(8); cam.ox = 90; }
+    if (t < .2) cam.sc += .25 * (1 - seg(t, 0, .2)); // arrivée du message en force
+    const p2 = punch(t, 1.35, 2.05, .2); if (p2) { cam.sc += p2; cam.oy = ym(6) + 200; cam.ox = 700; }
+    const p3 = punch(t, 2.6, 3.0, .25); if (p3) { cam.sc += p3; cam.oy = ym(9); cam.ox = 90; }
+    if (t >= 3.85 && t < 5.35) { cam.sc += .05 * seg(t, 3.85, 5.35, (x) => x); shake(cam, t, 7 * seg(t, 3.85, 5.35, (x) => x * x)); }
+    if (t >= 5.35 && t < 5.45) cam.sx += 20;
+    if (t >= 5.5 && t < 7.2) { cam.sc += .22 * seg(t, 5.5, 7.1, (x) => x); cam.oy = ym(18); cam.ox = 90; }
+    if (t > 8.45) { cam.sc += 1.5 * seg(t, 8.45, 8.6, (x) => x * x); cam.oy = 1400; cam.ox = 700; }
+  }
+  if (t >= 8.6 && t < 10.9) {
+    const a = 8.6, e = seg(t, a, a + .22, eb); cam.sc = 1.12 - .12 * e; cam.sy = (1 - e) * 120;
+    pop($('#sb'), t, a + .15, .2, 20);
+    const v = seg(t, a + .3, a + 1.2, eo); $('#amt').textContent = Math.round(360 * v) + ' €'; $('#bar').style.width = (100 * v) + '%';
+    R.forEach((_, i) => { const p = seg(t, a + .35 + i * .16, a + .47 + i * .16, eb); $('#q' + i).querySelector('.ck').style.transform = `scale(${p})`; $('#q' + i).style.opacity = .3 + .7 * cl((t - a - .35 - i * .16) / .08); });
+    const f = seg(t, a + 1.25, a + 1.45, eb); css($('#ft'), { opacity: f, transform: `scale(${.8 + .2 * f})` });
+  }
+  if (t >= 10.9) { const e = seg(t, 10.9, 11.15); cam.sy = (1 - e) * 1900; const p = seg(t, 11.2, 11.5, eb); css($('#pn'), { opacity: p, transform: `translateY(${(1 - p) * -100}px) scale(${.92 + .08 * p})` }); cam.sc = 1 + .03 * seg(t, 10.9, 12.8, (x) => x); }
+}
+</script></body></html>

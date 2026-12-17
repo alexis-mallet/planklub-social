@@ -1,0 +1,87 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="fetes.css">
+<style>body{background:#0B0B0E}</style></head><body>
+<!-- F9 « L'orga » : toutes les questions pour la même personne -->
+<div id="cam">
+ <div class="scr chat" id="C">
+  <div class="hd"><div class="sb"><span id="sbt">23:58</span><span id="bat">●●● 5G · 41 %</span></div>
+   <div class="gr"><span class="bk">‹</span><div class="gi"><img src="../pic/weekend.webp"></div><div><b>Week-end ski</b><small>9 membres</small></div></div></div>
+  <div id="msgs"></div>
+  <div class="chips"><div class="chip bad" id="c0">Questions pour toi<b id="v0">0</b></div></div>
+  <div class="in"><div class="f ph" id="inp">Message</div><div class="s">↑</div></div>
+ </div>
+ <div class="scr app" id="A1"><div id="bg"></div>
+  <div class="card" style="top:430px"><div class="lab"><img src="../pic/weekend.webp"><div><b>Week-end ski</b><small>29 → 31 janv. · 9 personnes</small></div></div>
+   <div id="rows"></div><div class="foot" id="ft"><em>0 question</em> pour toi</div></div></div>
+ <div class="scr lock" id="L"><div class="wall"></div>
+  <div class="date">vendredi 18 décembre</div><div class="clock">00:09</div>
+  <div class="stack" style="top:820px"><div class="nt" id="pn"><div class="ic"><div style="width:70px;height:70px" id="plg"></div></div><div class="w"><b>planklub</b><div class="tx">Week-end ski : tout est réparti. Va dormir.</div></div><div class="tm">maint.</div></div></div>
+ </div>
+</div>
+<div id="cap"></div>
+<div id="grain" style="opacity:.06"></div>
+<script>window.LOGO = `__LOGO__`;</script><script src="base.js"></script><script src="fetes.js"></script>
+<script>
+$('#plg').innerHTML = LG;
+window.VIEW = 1920 - 250 - 190 - 140;
+const at = (s) => '<span class="mn">@toi</span> ' + s;
+const M = [
+ [-6, 'Léa', 'on se fait un week-end ski ?'],
+ [-5, 'Hugo', 'trop chaud !!'],
+ [-4, 'Inès', 'grave'],
+ [-3, 'Max', 'qui organise ?'],
+ [-2, 'Karim', 'pas moi'],
+ [-1, 'ME', 'je m’occupe de tout, vous inquiétez pas'],
+ [0.00, 'Léa', at('c’est combien par personne ?')],
+ [0.25, 'Hugo', at('on part à quelle heure ?')],
+ [0.48, 'Inès', at('y a des draps là-bas ?')],
+ [0.70, 'Karim', at('je peux venir avec mon chien ?')],
+ [0.92, 'Max', at('t’as réservé les forfaits ?')],
+ [1.15, 'Nora', at('c’est quoi l’adresse déjà')],
+ [1.38, 'Léo', at('on loue les skis où ?')],
+ [1.60, 'Julie', at('je dois virer à qui ?')],
+ [2.10, 'Léa', at('tu as vu mon message ?')],
+ [2.30, 'Hugo', at('??')],
+ [2.48, 'Karim', at('et du coup le chien ?')],
+ [2.66, 'Inès', at('je réponds à quoi moi ?')],
+ [2.84, 'Max', at('tu dors ?')],
+ [3.20, 'ME', 'TYPING:Toi'],
+ [4.40, 'ME', 'Je démissionne.'],
+ [7.20, 'ME', 'LINK:Week-end ski'],
+];
+buildChat(M);
+const HIDE = { 19: 4.4 };
+const R = [['Logement', 'Hugo'], ['Forfaits', 'Max'], ['Covoit', 'Léa'], ['Courses', 'Inès'], ['Location skis', 'Léo'], ['Cagnotte', '9 sur 9']];
+$('#rows').innerHTML = R.map(([a, b], i) => `<div class="rw" id="q${i}" style="padding:16px 0"><b>${a}</b><span style="margin-left:auto;color:#55555a">${b}</span><span class="ck" style="margin-left:24px">✓</span></div>`).join('');
+const SCREENS = [['C', 0, 7.65], ['A1', 7.65, 10.6], ['L', 10.6, 99]];
+const CAPS = [[0, 1.0, 'Toi, l’orga.'], [1.0, 2.1, '8 questions. 1 minute.'], [2.1, 3.2, 'Et les relances.'], [3.2, 4.4, 'Minuit.'],
+  [4.4, 6.3, 'L’orga a craqué.'], [6.3, 7.65, 'Plan B.'], [7.65, 10.6, 'Chacun son bout.', 250], [10.6, 12.6, 'L’orga dort.', 480]];
+const LINK = 'planklub.com/week-end-ski';
+const Q = [0, .25, .48, .7, .92, 1.15, 1.38, 1.6, 2.1, 2.3, 2.48, 2.66, 2.84];
+window.SND = [
+ [0.00, 'soft/mention', .45], [0.48, 'soft/mention', .3], [0.92, 'soft/mention', .3], [1.38, 'soft/mention', .3], [2.10, 'soft/mention', .3], [2.48, 'soft/mention', .3], [2.84, 'soft/mention', .3],
+ [3.20, 'soft/typing', .25], [4.40, 'soft/error', .5],
+ [6.45, 'mechanical/typing', .3], [7.20, 'soft/send', .45], [7.95, 'soft/success', .4], [10.6, 'soft/swipe', .4], [10.9, 'soft/notification', .5]];
+window.DUR = 12.6;
+function extra(t, cam) {
+  if (t < 7.65) {
+    const ym = renderChat(t, M, HIDE);
+    chipsSet(t, [[0, Q]]);
+    $('#bat').textContent = '●●● 5G · ' + Math.max(3, Math.round(41 - 38 * cl(t / 4.4))) + ' %';
+    $('#sbt').textContent = t < 3.2 ? '23:58' : '00:04';
+    $('#C').style.filter = t >= 4.4 && t < 6.3 ? 'grayscale(1) brightness(.85)' : 'none';
+    typeInput(t, 6.45, 7.2, LINK);
+    Q.forEach((a) => { cam.sc += punch(t, a, a + .08, .035); });
+    if (t < 3.2) shake(cam, t, 2 + 6 * seg(t, 0, 3.2, (x) => x * x));
+    if (t >= 3.2 && t < 4.4) { cam.sc += .2 * seg(t, 3.2, 4.3, (x) => x); cam.oy = ym(19); cam.ox = 990; }
+    if (t >= 4.4 && t < 4.5) cam.sx += 20;
+    if (t >= 4.4 && t < 6.3) { cam.sc += .3 * seg(t, 4.4, 6.2, (x) => x); cam.oy = ym(20); cam.ox = 990; }
+    if (t > 7.5) { cam.sc += 1.5 * seg(t, 7.5, 7.65, (x) => x * x); cam.oy = 1400; cam.ox = 700; }
+  }
+  if (t >= 7.65 && t < 10.6) {
+    const a = 7.65; appIn(t, a, cam);
+    R.forEach((_, i) => { const p = seg(t, a + .3 + i * .16, a + .42 + i * .16, eb); $('#q' + i).querySelector('.ck').style.transform = `scale(${p})`; $('#q' + i).style.opacity = .25 + .75 * cl((t - a - .3 - i * .16) / .08); });
+    const f = seg(t, a + 1.4, a + 1.6, eb); css($('#ft'), { opacity: f, transform: `scale(${.8 + .2 * f})` });
+  }
+  if (t >= 10.6) lockIn(t, 10.6, cam, 12.6);
+}
+</script></body></html>
